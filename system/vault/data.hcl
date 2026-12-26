@@ -13,6 +13,28 @@ inputs = {
         }
     }
 
+    alloy_read_acl_files = [
+        "/var/log/vault/vault_audit.log"
+    ]
+
+    alloy_additional_configuration = <<EOT
+// Logs: vault audit log, pushed to loki
+
+local.file_match "vault_audit" {
+	path_targets = [{
+		__path__ = "/var/log/vault/vault_audit.log",
+		job      = "vault-audit",
+		host     = "vault",
+	}]
+}
+
+loki.source.file "vault_audit" {
+	targets       = local.file_match.vault_audit.targets
+	tail_from_end = true
+	forward_to    = [loki.write.cluster.receiver]
+}
+    EOT
+
     basic_packages_apt = [
         "curl",
         "gpg",
