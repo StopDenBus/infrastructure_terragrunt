@@ -49,6 +49,12 @@ inputs = {
                     },
                     "identity/*": {
                         capabilities = [ "create", "read", "update", "delete", "list" ]
+                    },
+                    "pki_root/*": {
+                        capabilities = ["create", "read", "update", "delete", "list", "sudo"]
+                    },
+                    "pki_wishlist/*": {
+                        capabilities = ["create", "read", "update", "delete", "list", "sudo"]
                     }
                 }
             }
@@ -79,6 +85,33 @@ inputs = {
                     }
                     "secrets/*": {
                         capabilities = [ "create", "read", "update", "patch", "delete", "list" ]
+                    },
+                    "pki_root/*": {
+                        capabilities = [ "create", "read", "update", "patch", "delete", "list", "sudo" ]
+                    },
+                    "pki_wishlist/*": {
+                        capabilities = [ "create", "read", "update", "patch", "delete", "list", "sudo" ]
+                    }
+                }
+            }
+        },
+        cert-manager: {
+            policy: {
+                path: {
+                    "pki_wishlist/sign/wishlist-frontend": {
+                        capabilities = [ "update" ]
+                    },
+                    "pki_wishlist/sign/wishlist-backend": {
+                        capabilities = [ "update" ]
+                    }
+                }
+            }
+        },
+        wishlist-developer: {
+            policy: {
+                path: {
+                    "pki_wishlist/issue/wishlist-developer": {
+                        capabilities = [ "update" ]
                     }
                 }
             }
