@@ -103,6 +103,9 @@ inputs = {
                     },
                     "pki_wishlist/sign/wishlist-backend": {
                         capabilities = [ "update" ]
+                    },
+                    "pki_wishlist/sign/wishlist-gateway": {
+                        capabilities = [ "update" ]
                     }
                 }
             }
